@@ -1,0 +1,97 @@
+{
+  "platform": "anything",
+  "name": "SupportPulse AI CRM",
+  "slug": "supportpulse-ai-crm",
+  "version": "1.2.0",
+  "description": "Customer triage and AI ticket routing app built on a closed AI builder.",
+  "dependencies": {
+    "react": "^19.0.0",
+    "next": "^15.0.0",
+    "@anything-ai/sdk": "^2.4.1"
+  },
+  "auth": {
+    "provider": "anything.auth.hosted",
+    "session_mode": "managed_cookie"
+  },
+  "env": {
+    "ANYTHING_PROJECT_KEY": {
+      "description": "Closed platform project identifier",
+      "required": true,
+      "example": "proj_live_demo_123"
+    },
+    "OPENAI_API_KEY": {
+      "description": "LLM inference key for ticket classification",
+      "required": true,
+      "example": "sk-your-key-here"
+    }
+  },
+  "models": [
+    {
+      "name": "Ticket",
+      "table": "tickets",
+      "description": "Customer support ticket triaged by AI.",
+      "fields": [
+        { "name": "id", "type": "string", "required": true },
+        { "name": "customer_email", "type": "string", "required": true },
+        { "name": "subject", "type": "string", "required": true },
+        { "name": "priority", "type": "string", "required": true, "default": "medium" },
+        { "name": "resolved", "type": "boolean", "required": true, "default": false }
+      ]
+    },
+    {
+      "name": "TriageRule",
+      "table": "triage_rules",
+      "description": "Routing rules for incoming support requests.",
+      "fields": [
+        { "name": "id", "type": "string", "required": true },
+        { "name": "keyword", "type": "string", "required": true },
+        { "name": "assignee_team", "type": "string", "required": true }
+      ]
+    }
+  ],
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/tickets",
+      "summary": "List all customer support tickets",
+      "response_model": "Ticket",
+      "auth_required": true,
+      "binding": "anything.db.query('tickets')"
+    },
+    {
+      "method": "POST",
+      "path": "/api/tickets",
+      "summary": "Create and auto-triage a support ticket",
+      "request_model": "Ticket",
+      "response_model": "Ticket",
+      "auth_required": true,
+      "binding": "anything.ai.classifyAndInsert('tickets')"
+    },
+    {
+      "method": "GET",
+      "path": "/api/rules",
+      "summary": "List active triage rules",
+      "response_model": "TriageRule",
+      "auth_required": false,
+      "binding": "anything.db.query('triage_rules')"
+    }
+  ],
+  "pages": [
+    {
+      "route": "/",
+      "title": "Triage Overview",
+      "description": "Live support queue and SLA metrics.",
+      "components": ["QueueSummary", "TicketTable"],
+      "auth_required": false,
+      "data_bindings": ["/api/tickets"]
+    },
+    {
+      "route": "/rules",
+      "title": "Routing Rules",
+      "description": "Manage keyword-to-team escalation rules.",
+      "components": ["RuleEditor", "RuleList"],
+      "auth_required": true,
+      "data_bindings": ["/api/rules"]
+    }
+  ]
+}

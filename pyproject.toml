@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-app-export-migration-cli"
+version = "0.1.0"
+description = "Anti-lock-in migration CLI exporting proprietary AI app-builder projects into portable Next.js + FastAPI repositories."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Muhammad Naza Firmansyah" }
+]
+keywords = ["migration", "cli", "nextjs", "fastapi", "anti-lock-in", "ai-app-builder"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Code Generators",
+]
+
+[project.scripts]
+ai-app-export = "ai_app_exporter.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ai_app_exporter*"]
