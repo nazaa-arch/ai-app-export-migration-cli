@@ -1,5 +1,7 @@
 # AI App Export & Anti-Lock-In Migration CLI
 
+[![CI](https://github.com/nazaa-arch/ai-app-export-migration-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/nazaa-arch/ai-app-export-migration-cli/actions/workflows/ci.yml) ![Update](https://img.shields.io/badge/label-update%20%7C%202026--12--19-2ea44f) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+
 **Escape closed AI app builders before they shut down or lock in your codebase.**
 
 `ai-app-export-migration-cli` is a zero-dependency Python CLI and companion TypeScript/Next.js Migration Inspector that converts proprietary AI app-builder exports (such as Anything, Lovable, Bolt, or generic JSON/directory bundles) into a clean, self-hosted, vendor-neutral **Next.js (App Router + TypeScript) + FastAPI (Python)** repository.
