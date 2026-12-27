@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ai-app-export-migration-cli"
-version = "0.1.0"
+version = "1.0.0"
 description = "Anti-lock-in migration CLI exporting proprietary AI app-builder projects into portable Next.js + FastAPI repositories."
 readme = "README.md"
 license = { text = "MIT" }
